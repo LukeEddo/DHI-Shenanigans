@@ -1,5 +1,74 @@
 <!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>DHI Shenanigans</title><style>
 *{box-sizing:border-box}html{background:#101113;color:#fff;font-family:system-ui,sans-serif}body{margin:0;padding:16px;max-width:620px;margin:auto;background:radial-gradient(ellipse at top,#342013 0,transparent 50%)}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}header{border-bottom:2px solid #ff821c;padding:8px 0 14px}h1{font-size:clamp(24px,7vw,38px);font-weight:950;line-height:1.06;margin:7px 0;color:#ff821c;letter-spacing:-1px}h2{margin:12px 0;color:#ff821c}small,.muted{color:#b6b6b6} .kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#ffc38c}.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}.mini{border:1px solid #a75d21;background:#1d1e20;border-radius:9px;padding:12px;font-size:13px;font-weight:bold}.stats{display:flex;justify-content:space-between;margin:14px 0;font-size:12px;color:#ddd}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:100px;background:linear-gradient(145deg,#29221c,#17181a 60%);border:1.5px solid #ed7c22;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:13px;line-height:1.2;padding:10px;text-align:center}.tile span{font-size:30px}.tile:active,.big:active{transform:scale(.97);filter:brightness(1.2)}.wide{grid-column:1/-1}.red{background:linear-gradient(180deg,#a32220,#5a1110);border:2px solid #ff625b}.big{min-height:58px;width:100%;padding:14px;border:1.5px solid #ff821c;background:#26201a;border-radius:12px;font-weight:900;font-size:17px;margin:10px 0}.danger{background:#8a1916;border-color:#ff625b}footer{text-align:center;color:#a8a8a8;font-size:11px;margin:18px 0;letter-spacing:1px}.panel{background:#191a1c;border:1px solid #49423a;border-radius:14px;padding:14px;margin:12px 0}.message{min-height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:750;font-size:18px;line-height:1.35}.huge{text-align:center;font-size:60px;margin:16px 0}.counter{text-align:center;font-size:32px;font-weight:900;color:#ff821c}.track{height:25px;border:1px solid #ff821c;border-radius:8px;background:#090909;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#ff9c28,#ed3523);transition:width .2s}.photo{width:100%;max-height:300px;object-fit:cover;object-position:center 33%;border-radius:12px;display:block}.photoBtn{border:1px solid #ff821c;background:#181818;border-radius:12px;padding:0;width:100%;position:relative;overflow:hidden}.photoBtn b{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#171717e8;border:1px solid #ff821c;border-radius:8px;padding:8px 12px;white-space:nowrap;font-size:12px}.censor{height:230px;background:#090909;border:2px solid #e6372c;border-radius:10px;display:grid;place-content:center;text-align:center;color:#ff6356;font-weight:950;font-size:24px;padding:14px}.arena{height:320px;position:relative;overflow:hidden;background:radial-gradient(ellipse at bottom,#173b52,#141d2d);border:1px solid #54849c;border-radius:14px}.bubble{position:absolute;border:1px solid #bcefff;box-shadow:inset 0 0 15px #83d8ff77,0 0 7px #89deff44;background:radial-gradient(circle at 29% 24%,#fff9 0,transparent 24%),radial-gradient(circle at 80% 80%,#cd78ff66,transparent 60%);border-radius:50%;width:58px;height:58px;min-width:48px;min-height:48px;padding:0}.terminal{font-family:monospace;background:#080b09;color:#93e9a8;padding:12px;min-height:145px;white-space:pre-wrap;border-radius:10px;overflow-wrap:anywhere}.badge{display:inline-block;background:#ff821c;color:#101113;font-weight:950;padding:5px 8px;border-radius:5px;font-size:11px}.center{text-align:center}.notice{border-left:3px solid #ff821c;padding:9px;color:#ccc;font-size:13px}button:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* DHI SHAPE CHAOS: unique silhouettes, full-size touch targets. */
+.grid{gap:12px}
+.grid .tile{
+  --edge:#ff872c;--face:linear-gradient(145deg,#34271d,#17191c 65%);
+  --shape:none;--round:0;
+  position:relative;isolation:isolate;min-height:112px;min-width:0;
+  border:0;border-radius:0;background:transparent;
+  padding:14px 21px;gap:7px;
+  font-size:clamp(11px,3.4vw,14px);overflow-wrap:normal;
+  filter:drop-shadow(0 3px 4px #0008);
+}
+.grid .tile::before,.grid .tile::after{
+  content:"";position:absolute;pointer-events:none;
+  clip-path:var(--shape);border-radius:var(--round);
+}
+.grid .tile::before{inset:0;background:var(--edge);z-index:-2}
+.grid .tile::after{inset:2.5px;background:var(--face);z-index:-1}
+.grid .tile span{font-size:32px;line-height:1.15}
+.grid .tile:active{transform:scale(.97);filter:brightness(1.35)}
+.grid .tile:focus-visible{outline:3px dashed white;outline-offset:3px}
+/* Bubbles: organic asymmetric cloud. */
+.grid [data-page="bubbles"]{
+  --round:42% 27% 39% 24% / 29% 42% 28% 38%;
+  --edge:#ff9b42;--face:linear-gradient(145deg,#243640,#17191c 70%);
+}
+/* Coffee: mug-shaped silhouette with a handle on the right. */
+.grid [data-page="coffee"]{
+  --shape:polygon(3% 0,78% 0,78% 14%,91% 14%,100% 28%,100% 58%,91% 72%,77% 72%,71% 91%,60% 100%,19% 100%,8% 89%,3% 69%);
+  --round:9px;padding-left:12px;padding-right:32px;
+  --face:linear-gradient(145deg,#412b1c,#19191b 68%);
+}
+/* Duck: shield / rescue badge. */
+.grid [data-page="duck"]{
+  --shape:polygon(5% 8%,25% 8%,50% 0,75% 8%,95% 8%,98% 57%,86% 81%,50% 100%,14% 81%,2% 57%);
+  padding-bottom:22px;--edge:#ffab35;
+}
+/* Jed: octagonal robot armour. */
+.grid [data-page="jed"]{
+  --shape:polygon(16% 0,84% 0,100% 22%,100% 78%,84% 100%,16% 100%,0 78%,0 22%);
+  --face:linear-gradient(145deg,#383a3e,#17191c 65%);
+}
+/* CEO: slanted hazard panel. */
+.grid [data-page="idea"]{
+  --shape:polygon(14% 0,100% 0,86% 100%,0 100%);
+  --face:repeating-linear-gradient(135deg,#302018 0 12px,#251d18 12px 24px);
+  padding-left:25px;padding-right:25px;
+}
+/* Oh shit: jagged comic explosion. */
+.grid [data-page="oh"]{
+  --shape:polygon(50% 0,61% 9%,79% 1%,82% 17%,98% 13%,91% 32%,100% 50%,91% 62%,98% 82%,80% 80%,76% 99%,60% 90%,50% 100%,38% 90%,21% 99%,19% 82%,2% 86%,9% 66%,0 50%,9% 35%,2% 14%,20% 20%,24% 1%,39% 10%);
+  --edge:#ffaf37;--face:radial-gradient(ellipse,#57301b,#201815 72%);
+  padding:19px 23px;
+}
+/* Zipper: curved-looking, cinched mechanical panel. */
+.grid [data-page="zipper"]{
+  --shape:polygon(3% 0,97% 0,100% 18%,94% 34%,90% 50%,94% 66%,100% 82%,97% 100%,3% 100%,0 82%,6% 66%,10% 50%,6% 34%,0 18%);
+  --edge:#ff9c32;--face:linear-gradient(100deg,#2b2019,#18191c 50%,#2b2019);
+  min-height:118px;padding-inline:12%;
+}
+/* Forbidden button: lopsided red emergency capsule. */
+.grid [data-page="red"]{
+  --round:16% 7% 19% 9% / 49% 32% 58% 40%;
+  --edge:#ff655e;--face:linear-gradient(165deg,#c32e27,#6b1110 78%);
+  min-height:116px;padding-inline:12%;
+  filter:drop-shadow(0 0 7px #d6343444);
+}
+@media(max-width:340px){.grid{gap:8px}.grid .tile{font-size:11px;min-height:104px}.grid [data-page="coffee"]{padding-right:26px}.grid [data-page="idea"]{padding-inline:20px}}
+
 </style></head><body><header><div class="bar"><div class="kicker">🐺 DEATHHOUND INDUSTRIES</div><button id="sound" class="mini" aria-pressed="true">🔊 SOUND</button></div><h1>DHI SHENANIGANS</h1><small>DEPARTMENT OF UNNECESSARY NONSENSE</small></header><main id="app"></main><footer>FAT THUMB APPROVED 👍 · v0.1<br>Powered by caffeine and stubbornness.</footer><script>
 'use strict';
 const $=s=>document.getElementById(s); const app=$('app');
